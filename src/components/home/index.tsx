@@ -1,16 +1,20 @@
 "use client";
 
+import NotSupportImg from "@/assets/not-supported.webp";
 import CountDownTimer from "@/components/home/count-down-timer";
 import GeneratedWords from "@/components/home/generated-words";
 import RestartButton from "@/components/home/restart-button";
 import Results from "@/components/home/results";
 import UserTypings from "@/components/home/user-typings";
 import WordsContainer from "@/components/home/words-container";
+import { useIsMobile } from "@/hooks/use-mobile";
 import useEngine from "@/hooks/useEngine";
 import { calculateAccuracyPercentage, cn } from "@/lib/utils";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 export default function Home() {
+  const isMobile = useIsMobile();
   const { words, typed, timeLeft, errors, state, restart, totalTyped, wpm } =
     useEngine();
   const [open, setOpen] = useState(false);
@@ -24,6 +28,25 @@ export default function Home() {
   const handleOpenChange = () => {
     setOpen((prev) => !prev);
   };
+
+  if (isMobile) {
+    return (
+      <div className="flex h-[90vh] w-full flex-col items-center justify-center">
+        <Image
+          src={NotSupportImg}
+          alt="Not Supported"
+          width={450}
+          height={450}
+          onContextMenu={(e) => e.preventDefault()}
+          draggable={false}
+          className="mx-auto mb-5 w-72 select-none"
+        />
+        <h1 className="text-balance text-center text-xl font-bold">
+          This app is not supported on mobile devices.
+        </h1>
+      </div>
+    );
+  }
 
   return (
     <div className="flex h-screen w-full flex-col items-center justify-center">
