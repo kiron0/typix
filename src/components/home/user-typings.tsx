@@ -4,18 +4,13 @@ import Caret from "./caret";
 interface UserTypingsProps {
   userInput: string;
   words: string;
-  className?: string;
 }
 
-export default function UserTypings({
-  userInput,
-  words,
-  className,
-}: UserTypingsProps) {
+export default function UserTypings({ userInput, words }: UserTypingsProps) {
   const typedCharacters = userInput.split("");
 
   return (
-    <div className={className}>
+    <div className="absolute inset-0 px-4 md:px-0">
       {typedCharacters.map((char, index) => (
         <Character
           key={`${char}_${index}`}

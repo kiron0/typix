@@ -30,11 +30,7 @@ export default function Home() {
       <CountDownTimer timeLeft={timeLeft} />
       <WordsContainer>
         <GeneratedWords words={words} />
-        <UserTypings
-          className="absolute inset-0 px-4 md:px-0"
-          words={words}
-          userInput={typed}
-        />
+        <UserTypings words={words} userInput={typed} />
       </WordsContainer>
       <RestartButton
         className={cn(
