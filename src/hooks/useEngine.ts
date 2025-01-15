@@ -38,6 +38,12 @@ const useEngine = () => {
     setErrors((prevErrors) => prevErrors + countErrors(typed, wordsReached));
   }, [typed, words, cursor]);
 
+  const calculateWPM = (totalTyped: number, timeInMinutes: number) => {
+    return totalTyped / 5 / timeInMinutes;
+  };
+
+  const wpm = calculateWPM(totalTyped, COUNTDOWN_SECONDS / 60);
+
   useEffect(() => {
     if (isStarting) {
       setState("run");
@@ -62,7 +68,7 @@ const useEngine = () => {
     }
   }, [clearTyped, areWordsFinished, updateWords, sumErrors]);
 
-  return { state, words, typed, errors, restart, timeLeft, totalTyped };
+  return { state, words, typed, errors, restart, timeLeft, totalTyped, wpm };
 };
 
 export default useEngine;

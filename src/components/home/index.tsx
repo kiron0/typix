@@ -11,7 +11,7 @@ import { calculateAccuracyPercentage, cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 
 export default function Home() {
-  const { words, typed, timeLeft, errors, state, restart, totalTyped } =
+  const { words, typed, timeLeft, errors, state, restart, totalTyped, wpm } =
     useEngine();
   const [open, setOpen] = useState(false);
 
@@ -26,28 +26,34 @@ export default function Home() {
   };
 
   return (
-    <div className="flex h-screen flex-col items-center justify-center">
-      <CountDownTimer timeLeft={timeLeft} />
-      <WordsContainer>
-        <GeneratedWords key={words} words={words} />
-        <UserTypings
-          className="absolute inset-0 px-4 md:px-0"
-          words={words}
-          userInput={typed}
+    <>
+      <div className="flex h-screen w-full flex-col items-center justify-center">
+        <CountDownTimer timeLeft={timeLeft} />
+        <WordsContainer>
+          <GeneratedWords key={words} words={words} />
+          <UserTypings
+            className="absolute inset-0 px-4 md:px-0"
+            words={words}
+            userInput={typed}
+          />
+        </WordsContainer>
+        <RestartButton
+          className={cn(
+            "flex w-full max-w-2xl justify-end px-4 md:px-0",
+            state === "finish" ? "mb-5" : "mt-8",
+          )}
+          onRestart={restart}
         />
-      </WordsContainer>
-      <RestartButton
-        className={cn("mx-auto", state === "finish" ? "mb-5" : "mt-8")}
-        onRestart={restart}
-      />
-      <Results
-        open={open}
-        onOpenChange={handleOpenChange}
-        state={state}
-        errors={errors}
-        accuracyPercentage={calculateAccuracyPercentage(errors, totalTyped)}
-        total={totalTyped}
-      />
-    </div>
+        <Results
+          open={open}
+          onOpenChange={handleOpenChange}
+          state={state}
+          errors={errors}
+          accuracyPercentage={calculateAccuracyPercentage(errors, totalTyped)}
+          total={totalTyped}
+          wpm={wpm}
+        />
+      </div>
+    </>
   );
 }

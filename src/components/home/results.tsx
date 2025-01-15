@@ -15,6 +15,7 @@ interface ResultsProps {
   errors: number;
   accuracyPercentage: number;
   total: number;
+  wpm: number;
   className?: string;
   open?: boolean;
   onOpenChange?: () => void;
@@ -25,6 +26,7 @@ export default function Results({
   errors,
   accuracyPercentage,
   total,
+  wpm,
   className,
   open,
   onOpenChange: handleOpenChange,
@@ -38,7 +40,7 @@ export default function Results({
           </Button>
         </DialogTrigger>
       )}
-      <DialogContent>
+      <DialogContent className="max-w-xl">
         <DialogHeader>
           <DialogTitle>Result</DialogTitle>
           <DialogDescription>
@@ -46,6 +48,7 @@ export default function Results({
           </DialogDescription>
         </DialogHeader>
         <div className={cn(className)}>
+          <p>WPM: {wpm.toFixed(0)}</p>
           <p>Accuracy: {formatPercentage(accuracyPercentage)}</p>
           <p className="text-red-500">Errors: {errors}</p>
           <p>Typed: {total}</p>
