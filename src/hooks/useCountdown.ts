@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const useCountdown = (seconds: number) => {
-  const [timeLeft, setTimeLeft] = useState(seconds);
+const useCountdown = (duration: number) => {
+  const [timeLeft, setTimeLeft] = useState(duration);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const hasTimerEnded = timeLeft <= 0;
   const isRunning = intervalRef.current != null;
@@ -17,8 +17,8 @@ const useCountdown = (seconds: number) => {
   const resetCountdown = useCallback(() => {
     clearInterval(intervalRef.current!);
     intervalRef.current = null;
-    setTimeLeft(seconds);
-  }, [seconds]);
+    setTimeLeft(duration);
+  }, [duration]);
 
   useEffect(() => {
     if (hasTimerEnded) {

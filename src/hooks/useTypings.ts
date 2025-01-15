@@ -48,7 +48,7 @@ const useTypings = (enabled: boolean) => {
     cursor,
     clearTyped,
     resetTotalTyped,
-    totalTyped: totalTyped.current,
+    totalTyped: totalTyped.current > 0 ? totalTyped.current : 0,
   };
 };
 

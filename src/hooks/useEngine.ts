@@ -7,12 +7,12 @@ import useWords from "./useWords";
 export type State = "start" | "run" | "finish";
 
 const NUMBER_OF_WORDS = 20;
-const COUNTDOWN_SECONDS = 30;
+const COUNTDOWN_DURATION = 10;
 
 const useEngine = () => {
   const [state, setState] = useState<State>("start");
   const { timeLeft, startCountdown, resetCountdown } =
-    useCountdown(COUNTDOWN_SECONDS);
+    useCountdown(COUNTDOWN_DURATION);
   const { words, updateWords } = useWords(NUMBER_OF_WORDS);
   const { cursor, typed, clearTyped, totalTyped, resetTotalTyped } = useTypings(
     state !== "finish",
@@ -42,7 +42,7 @@ const useEngine = () => {
     return totalTyped / 5 / timeInMinutes;
   };
 
-  const wpm = calculateWPM(totalTyped, COUNTDOWN_SECONDS / 60);
+  const wpm = calculateWPM(totalTyped, COUNTDOWN_DURATION / 60);
 
   useEffect(() => {
     if (isStarting) {

@@ -29,7 +29,7 @@ export default function Home() {
     <div className="flex h-screen w-full flex-col items-center justify-center">
       <CountDownTimer timeLeft={timeLeft} />
       <WordsContainer>
-        <GeneratedWords key={words} words={words} />
+        <GeneratedWords words={words} />
         <UserTypings
           className="absolute inset-0 px-4 md:px-0"
           words={words}
