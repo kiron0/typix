@@ -26,34 +26,32 @@ export default function Home() {
   };
 
   return (
-    <>
-      <div className="flex h-screen w-full flex-col items-center justify-center">
-        <CountDownTimer timeLeft={timeLeft} />
-        <WordsContainer>
-          <GeneratedWords key={words} words={words} />
-          <UserTypings
-            className="absolute inset-0 px-4 md:px-0"
-            words={words}
-            userInput={typed}
-          />
-        </WordsContainer>
-        <RestartButton
-          className={cn(
-            "flex w-full max-w-2xl justify-end px-4 md:px-0",
-            state === "finish" ? "mb-5" : "mt-8",
-          )}
-          onRestart={restart}
+    <div className="flex h-screen w-full flex-col items-center justify-center">
+      <CountDownTimer timeLeft={timeLeft} />
+      <WordsContainer>
+        <GeneratedWords key={words} words={words} />
+        <UserTypings
+          className="absolute inset-0 px-4 md:px-0"
+          words={words}
+          userInput={typed}
         />
-        <Results
-          open={open}
-          onOpenChange={handleOpenChange}
-          state={state}
-          errors={errors}
-          accuracyPercentage={calculateAccuracyPercentage(errors, totalTyped)}
-          total={totalTyped}
-          wpm={wpm}
-        />
-      </div>
-    </>
+      </WordsContainer>
+      <RestartButton
+        className={cn(
+          "flex w-full max-w-2xl justify-end px-4 md:px-0",
+          state === "finish" ? "mb-5" : "mt-8",
+        )}
+        onRestart={restart}
+      />
+      <Results
+        open={open}
+        onOpenChange={handleOpenChange}
+        state={state}
+        errors={errors}
+        accuracyPercentage={calculateAccuracyPercentage(errors, totalTyped)}
+        total={totalTyped}
+        wpm={wpm}
+      />
+    </div>
   );
 }
