@@ -1,4 +1,4 @@
-import TypingImg from "@/assets/result.png";
+import TypingImg from "@/assets/typing-man.png";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
