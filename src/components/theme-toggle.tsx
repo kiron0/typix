@@ -1,6 +1,6 @@
 "use client";
 
-import { MoonIcon } from "lucide-react";
+import { MoonIcon, SunIcon } from "lucide-react";
 import { useTheme } from "next-themes";
 
 import { Button } from "@/components/ui/button";
@@ -15,11 +15,11 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
   return (
     <div className={className}>
       <Button
-        size="sm"
+        size="icon"
         variant="ghost"
         onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
       >
-        {theme === "dark" ? <MoonIcon /> : <MoonIcon />}
+        {theme === "dark" ? <SunIcon /> : <MoonIcon />}
       </Button>
     </div>
   );

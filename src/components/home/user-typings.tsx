@@ -39,9 +39,9 @@ const Character = ({ actual, expected }: CharacterProps) => {
 
   return (
     <span
-      className={cn({
+      className={cn("select-none", {
         "text-red-500": !isCorrect && !isWhiteSpace,
-        "text-yellow-400": isCorrect && !isWhiteSpace,
+        "text-green-400 dark:text-yellow-400": isCorrect && !isWhiteSpace,
         "bg-red-500": !isCorrect && isWhiteSpace,
       })}
     >

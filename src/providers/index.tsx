@@ -10,9 +10,9 @@ export default function Layout({
 }>) {
   return (
     <ThemeProvider attribute="class" defaultTheme="dark">
-      <main className="relative">
+      <main>
         {children}
-        <ThemeToggle />
+        <ThemeToggle className="fixed right-4 top-4" />
       </main>
       <Toaster />
       <NextTopLoader />

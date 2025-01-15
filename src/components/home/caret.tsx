@@ -8,7 +8,7 @@ export default function Caret() {
       animate={{ opacity: 0 }}
       exit={{ opacity: 1 }}
       transition={{ repeat: Infinity, duration: 0.8, ease: "easeInOut" }}
-      className="inline-block h-7 w-0.5 bg-yellow-500"
+      className="inline-block h-7 w-0.5 bg-green-400 dark:bg-yellow-400"
     />
   );
 }

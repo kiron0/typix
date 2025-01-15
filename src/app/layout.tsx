@@ -28,7 +28,7 @@ export default function RootLayout({
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </head>
       <body className={cn("antialiased", jetBrainsMono.className)}>
-        <Layout>{children} </Layout>
+        <Layout>{children}</Layout>
       </body>
     </html>
   );
