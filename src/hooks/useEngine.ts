@@ -7,7 +7,7 @@ import useWords from "./useWords";
 export type State = "start" | "run" | "finish";
 
 const NUMBER_OF_WORDS = 20;
-const COUNTDOWN_DURATION = 10;
+const COUNTDOWN_DURATION = 30;
 
 const useEngine = () => {
   const [state, setState] = useState<State>("start");
