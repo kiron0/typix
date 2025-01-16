@@ -20,7 +20,7 @@ const useKeyStore = create(
       setWordCount: (wordCount) => set(() => ({ wordCount })),
     }),
     {
-      name: "key-sprint",
+      name: "key-string",
       storage: createJSONStorage(() => window.localStorage),
     },
   ),
