@@ -46,7 +46,7 @@ export default function Home() {
     <div className="flex h-screen w-full flex-col items-center justify-center">
       <div className="flex w-full max-w-2xl items-center justify-between px-4 text-start md:px-0">
         <CountDownTimer timeLeft={timeLeft} />
-        <Settings />
+        <Settings timeLeft={timeLeft} />
       </div>
       <div className="relative mt-3 max-w-2xl break-all px-4 text-2xl leading-relaxed md:px-0">
         <GeneratedWords words={words} />
