@@ -1,13 +1,18 @@
 const title = "KeySprint";
-const slogan = "A modern web application starter template";
-const description = `${title} is a modern web application starter template built with Next.js 15 and React.js 19. It features an elegant dark mode interface using ShadCN UI, with a sleek toploader and automatic code formatting via Prettier. This repository is perfect for building cutting-edge applications with a streamlined developer experience.`;
+const slogan = "a simple typing speed test app";
+const description = `${title} is a simple typing speed test app built with Next.js, React.js, TypeScript, TailwindCSS, Shadcn-UI, and Prettier. It is a simple app that allows you to test your typing speed and accuracy. It is a great tool for improving your typing skills.`;
 const keywords = [
-  "next.js",
-  "react.js",
-  "typescript",
-  "tailwindcss",
-  "shadcn-ui",
-  "prettier",
+  "KeySprint",
+  "Typing Speed Test",
+  "Typing Speed",
+  "Typing Test",
+  "Typing",
+  "Speed Test",
+  "Speed",
+  "Test",
+  "Typing Speed Test App",
+  "Typing Speed Test Application",
+  "Typing Speed Test Web App",
 ];
 const defaultAvatar = "/favicon.svg";
 
