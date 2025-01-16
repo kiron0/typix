@@ -18,6 +18,7 @@ export default function Home() {
   const { words, typed, timeLeft, errors, state, restart, totalTyped, wpm } =
     useEngine();
   const [open, setOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     if (state === "finish") {
@@ -28,6 +29,14 @@ export default function Home() {
   const handleOpenChange = () => {
     setOpen((prev) => !prev);
   };
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) {
+    return null;
+  }
 
   if (isMobile) {
     return (
