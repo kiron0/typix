@@ -19,13 +19,13 @@ const RestartButton = ({
   return (
     <div className={className}>
       <Button
-        size="sm"
+        size="icon"
         variant="outline"
         tabIndex={-1}
         ref={buttonRef}
         onClick={handleClick}
       >
-        <RefreshCw className="h-6 w-6" />
+        <RefreshCw />
       </Button>
     </div>
   );

@@ -1,22 +1,22 @@
 "use client";
 
-import NotSupportImg from "@/assets/not-supported.webp";
 import CountDownTimer from "@/components/home/count-down-timer";
 import GeneratedWords from "@/components/home/generated-words";
 import RestartButton from "@/components/home/restart-button";
 import Results from "@/components/home/results";
 import UserTypings from "@/components/home/user-typings";
-import WordsContainer from "@/components/home/words-container";
 import { useIsMobile } from "@/hooks/use-mobile";
 import useEngine from "@/hooks/useEngine";
 import { calculateAccuracyPercentage, cn } from "@/lib/utils";
-import Image from "next/image";
 import { useEffect, useState } from "react";
+import Mobile from "./mobile";
+import Settings from "./settings";
 
 export default function Home() {
   const isMobile = useIsMobile();
   const { words, typed, timeLeft, errors, state, restart, totalTyped, wpm } =
     useEngine();
+
   const [open, setOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
 
@@ -39,31 +39,19 @@ export default function Home() {
   }
 
   if (isMobile) {
-    return (
-      <div className="flex h-[90vh] w-full flex-col items-center justify-center">
-        <Image
-          src={NotSupportImg}
-          alt="Not Supported"
-          width={450}
-          height={450}
-          onContextMenu={(e) => e.preventDefault()}
-          draggable={false}
-          className="mx-auto mb-5 w-72 select-none"
-        />
-        <h1 className="text-balance text-center text-xl font-bold">
-          This app is not supported on mobile devices.
-        </h1>
-      </div>
-    );
+    return <Mobile />;
   }
 
   return (
     <div className="flex h-screen w-full flex-col items-center justify-center">
-      <CountDownTimer timeLeft={timeLeft} />
-      <WordsContainer>
+      <div className="flex w-full max-w-2xl items-center justify-between px-4 text-start md:px-0">
+        <CountDownTimer timeLeft={timeLeft} />
+        <Settings />
+      </div>
+      <div className="relative mt-3 max-w-2xl break-all px-4 text-2xl leading-relaxed md:px-0">
         <GeneratedWords words={words} />
         <UserTypings words={words} userInput={typed} />
-      </WordsContainer>
+      </div>
       <RestartButton
         className={cn(
           "flex w-full max-w-2xl justify-end px-4 md:px-0",
