@@ -8,14 +8,26 @@ import UserTypings from "@/components/home/user-typings";
 import { useIsMobile } from "@/hooks/use-mobile";
 import useEngine from "@/hooks/useEngine";
 import { calculateAccuracyPercentage, cn } from "@/lib/utils";
+import { Shell } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ThemeToggle } from "../theme-toggle";
 import Mobile from "./mobile";
 import Settings from "./settings";
 
 export default function Home() {
   const isMobile = useIsMobile();
-  const { words, typed, timeLeft, errors, state, restart, totalTyped, wpm } =
-    useEngine();
+
+  const {
+    words,
+    wordCount,
+    typed,
+    timeLeft,
+    errors,
+    state,
+    restart,
+    totalTyped,
+    wpm,
+  } = useEngine();
 
   const [open, setOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
@@ -35,7 +47,11 @@ export default function Home() {
   }, []);
 
   if (!isMounted) {
-    return null;
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        <Shell size={24} className="animate-spin" />
+      </div>
+    );
   }
 
   if (isMobile) {
@@ -46,7 +62,7 @@ export default function Home() {
     <div className="flex h-screen w-full flex-col items-center justify-center">
       <div className="flex w-full max-w-2xl items-center justify-between px-4 text-start md:px-0">
         <CountDownTimer timeLeft={timeLeft} />
-        <Settings timeLeft={timeLeft} />
+        <Settings timeLeft={timeLeft} wordCount={wordCount} />
       </div>
       <div className="relative mt-3 max-w-2xl break-all px-4 text-2xl leading-relaxed md:px-0">
         <GeneratedWords words={words} />
@@ -68,6 +84,9 @@ export default function Home() {
         total={totalTyped}
         wpm={wpm}
       />
+      <div className="fixed bottom-0 right-0 p-4">
+        <ThemeToggle />
+      </div>
     </div>
   );
 }

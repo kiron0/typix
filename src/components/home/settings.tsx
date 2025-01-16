@@ -78,9 +78,10 @@ const settings = [
 
 interface SettingsProps {
   timeLeft: number;
+  wordCount: number;
 }
 
-export default function Settings({ timeLeft }: SettingsProps) {
+export default function Settings({ timeLeft, wordCount }: SettingsProps) {
   const store = usePersistStore(useKeyStore, (state) => state);
 
   const handleSelectChange = (
@@ -116,7 +117,7 @@ export default function Settings({ timeLeft }: SettingsProps) {
                 value={
                   setting.label === "Duration"
                     ? timeLeft.toString()
-                    : store?.wordCount.toString()
+                    : wordCount.toString()
                 }
                 onValueChange={(value) =>
                   handleSelectChange(

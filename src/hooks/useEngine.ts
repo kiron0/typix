@@ -46,6 +46,8 @@ const useEngine = () => {
 
   const wordPerMinute = calculateWPM(totalTyped, (store?.duration ?? 30) / 60);
 
+  const wordCount = words.split(" ").length;
+
   useEffect(() => {
     if (isStarting) {
       setState("run");
@@ -87,6 +89,7 @@ const useEngine = () => {
     timeLeft,
     totalTyped,
     wpm: wordPerMinute,
+    wordCount,
   };
 };
 
