@@ -48,7 +48,7 @@ export default function Home() {
         <CountDownTimer timeLeft={timeLeft} />
         <Settings />
       </div>
-      <div className="relative mt-3 max-w-2xl break-all px-4 text-2xl leading-relaxed md:px-0">
+      <div className="relative mt-3 max-w-2xl px-4 text-2xl leading-relaxed break-all md:px-0">
         <GeneratedWords words={words} />
         <UserTypings words={words} userInput={typed} />
       </div>

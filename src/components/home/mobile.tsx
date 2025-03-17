@@ -13,7 +13,7 @@ export default function Mobile() {
         draggable={false}
         className="mx-auto mb-5 w-72 select-none"
       />
-      <h1 className="text-balance text-center text-xl font-bold">
+      <h1 className="text-center text-xl font-bold text-balance">
         This app is not supported on mobile devices.
       </h1>
     </div>

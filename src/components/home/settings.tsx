@@ -25,7 +25,7 @@ export default function Settings() {
           </DialogDescription>
         </DialogHeader>
         <div>
-          <h2 className="font-semibold text-foreground">Coming soon! 🚧</h2>
+          <h2 className="text-foreground font-semibold">Coming soon! 🚧</h2>
         </div>
       </DialogContent>
     </Dialog>

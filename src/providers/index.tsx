@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/providers/theme-provider";
 import NextTopLoader from "nextjs-toploader";
 
-export default function Layout({
+export default function Providers({
   children,
 }: Readonly<{
   children: React.ReactNode;
