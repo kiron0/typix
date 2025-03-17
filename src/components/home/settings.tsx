@@ -17,7 +17,8 @@ import {
 } from "@/components/ui/select";
 import usePersistStore from "@/hooks/use-persist-store";
 import useKeyStore from "@/store";
-import { Bolt } from "lucide-react";
+import { SettingsIcon } from "lucide-react";
+import { useState } from "react";
 
 const settings = [
   {
@@ -72,6 +73,10 @@ const settings = [
         label: "50 words",
         value: 50,
       },
+      {
+        label: "100 words",
+        value: 100,
+      },
     ],
   },
 ];
@@ -82,6 +87,8 @@ interface SettingsProps {
 }
 
 export default function Settings({ timeLeft, wordCount }: SettingsProps) {
+  const [open, setOpen] = useState(false);
+
   const store = usePersistStore(useKeyStore, (state) => state);
 
   const handleSelectChange = (
@@ -93,13 +100,14 @@ export default function Settings({ timeLeft, wordCount }: SettingsProps) {
     } else {
       store?.setWordCount(parseInt(value));
     }
+    setOpen(false);
   };
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button size="icon" variant="outline">
-          <Bolt />
+          <SettingsIcon className="animate-spin" />
         </Button>
       </DialogTrigger>
       <DialogContent>
@@ -111,7 +119,7 @@ export default function Settings({ timeLeft, wordCount }: SettingsProps) {
         </DialogHeader>
         <div className="space-y-5">
           {settings.map((setting, i) => (
-            <div key={i} className="space-y-2">
+            <div key={i} className="flex w-full flex-col gap-2">
               <Label>{setting.label}</Label>
               <Select
                 defaultValue={

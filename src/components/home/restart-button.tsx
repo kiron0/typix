@@ -24,8 +24,9 @@ const RestartButton = ({
         tabIndex={-1}
         ref={buttonRef}
         onClick={handleClick}
+        className="group"
       >
-        <RefreshCw />
+        <RefreshCw className="duration-300 group-hover:rotate-60" />
       </Button>
     </div>
   );

@@ -11,6 +11,7 @@ import { calculateAccuracyPercentage, cn } from "@/lib/utils";
 import { Shell } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ThemeToggle } from "../theme-toggle";
+import Footer from "./footer";
 import Mobile from "./mobile";
 import Settings from "./settings";
 
@@ -49,7 +50,7 @@ export default function Home() {
   if (!isMounted) {
     return (
       <div className="flex h-screen w-full items-center justify-center">
-        <Shell size={24} className="animate-spin" />
+        <Shell size={32} className="animate-spin" />
       </div>
     );
   }
@@ -59,7 +60,7 @@ export default function Home() {
   }
 
   return (
-    <div className="flex h-screen w-full flex-col items-center justify-center">
+    <div className="mx-auto flex h-screen w-full flex-col items-center justify-center">
       <div className="flex w-full max-w-2xl items-center justify-between px-4 text-start md:px-0">
         <CountDownTimer timeLeft={timeLeft} />
         <Settings timeLeft={timeLeft} wordCount={wordCount} />
@@ -87,19 +88,7 @@ export default function Home() {
       <div className="fixed top-0 right-0 p-2">
         <ThemeToggle />
       </div>
-      <div className="fixed right-0 bottom-0 left-0 space-y-1 p-4 text-center">
-        <p className="text-center text-[10px] font-semibold md:text-xs">
-          Developed by{" "}
-          <a
-            href="https://toufiqhasankiron.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-green-400 dark:text-yellow-400"
-          >
-            Toufiq Hasan Kiron
-          </a>
-        </p>
-      </div>
+      <Footer />
     </div>
   );
 }
