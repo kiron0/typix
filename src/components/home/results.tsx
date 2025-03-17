@@ -35,9 +35,7 @@ export default function Results({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       {state === "finish" && (
         <DialogTrigger asChild>
-          <Button size="sm" variant="default">
-            Show Results
-          </Button>
+          <Button size="sm">Show Results</Button>
         </DialogTrigger>
       )}
       <DialogContent className="max-w-2xl">

@@ -25,7 +25,6 @@ export default function NotFound() {
           href="/"
           className={buttonVariants({
             size: "sm",
-            variant: "rainbow",
             className: "mt-5 flex items-center gap-2 text-xs",
           })}
         >
