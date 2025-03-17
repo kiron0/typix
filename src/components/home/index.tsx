@@ -5,12 +5,12 @@ import GeneratedWords from "@/components/home/generated-words";
 import RestartButton from "@/components/home/restart-button";
 import Results from "@/components/home/results";
 import UserTypings from "@/components/home/user-typings";
+import Loading from "@/components/loading";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { useIsMobile } from "@/hooks/use-mobile";
 import useEngine from "@/hooks/useEngine";
 import { calculateAccuracyPercentage, cn } from "@/lib/utils";
-import { Shell } from "lucide-react";
 import { useEffect, useState } from "react";
-import { ThemeToggle } from "../theme-toggle";
 import Footer from "./footer";
 import Mobile from "./mobile";
 import Settings from "./settings";
@@ -18,17 +18,8 @@ import Settings from "./settings";
 export default function Home() {
   const isMobile = useIsMobile();
 
-  const {
-    words,
-    wordCount,
-    typed,
-    timeLeft,
-    errors,
-    state,
-    restart,
-    totalTyped,
-    wpm,
-  } = useEngine();
+  const { words, typed, timeLeft, errors, state, restart, totalTyped, wpm } =
+    useEngine();
 
   const [open, setOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
@@ -48,11 +39,7 @@ export default function Home() {
   }, []);
 
   if (!isMounted) {
-    return (
-      <div className="flex h-screen w-full items-center justify-center">
-        <Shell size={32} className="animate-spin" />
-      </div>
-    );
+    return <Loading />;
   }
 
   if (isMobile) {
@@ -63,7 +50,7 @@ export default function Home() {
     <div className="mx-auto flex h-screen w-full flex-col items-center justify-center">
       <div className="flex w-full max-w-2xl items-center justify-between px-4 text-start md:px-0">
         <CountDownTimer timeLeft={timeLeft} />
-        <Settings timeLeft={timeLeft} wordCount={wordCount} />
+        <Settings />
       </div>
       <div className="relative mt-3 max-w-2xl px-4 text-2xl leading-relaxed break-all md:px-0">
         <GeneratedWords words={words} />

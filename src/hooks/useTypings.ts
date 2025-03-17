@@ -1,12 +1,12 @@
 import { isKeyboardCodeAllowed } from "@/lib/utils";
-import { useCallback, useEffect, useRef, useState } from "react";
+import * as React from "react";
 
 const useTypings = (enabled: boolean) => {
-  const [cursor, setCursor] = useState(0);
-  const [typed, setTyped] = useState<string>("");
-  const totalTyped = useRef(0);
+  const [cursor, setCursor] = React.useState(0);
+  const [typed, setTyped] = React.useState<string>("");
+  const totalTyped = React.useRef(0);
 
-  const keydownHandler = useCallback(
+  const keydownHandler = React.useCallback(
     ({ key, code }: KeyboardEvent) => {
       if (!enabled || !isKeyboardCodeAllowed(code)) {
         return;
@@ -27,16 +27,16 @@ const useTypings = (enabled: boolean) => {
     [enabled],
   );
 
-  const clearTyped = useCallback(() => {
+  const clearTyped = React.useCallback(() => {
     setTyped("");
     setCursor(0);
   }, []);
 
-  const resetTotalTyped = useCallback(() => {
+  const resetTotalTyped = React.useCallback(() => {
     totalTyped.current = 0;
   }, []);
 
-  useEffect(() => {
+  React.useEffect(() => {
     window.addEventListener("keydown", keydownHandler);
     return () => {
       window.removeEventListener("keydown", keydownHandler);

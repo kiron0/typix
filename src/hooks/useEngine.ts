@@ -1,6 +1,6 @@
 import { countErrors, debug } from "@/lib/utils";
 import useKeyStore from "@/store";
-import { useCallback, useEffect, useState } from "react";
+import * as React from "react";
 import usePersistStore from "./use-persist-store";
 import useCountdown from "./useCountdown";
 import useTypings from "./useTypings";
@@ -11,20 +11,20 @@ export type State = "start" | "run" | "finish";
 const useEngine = () => {
   const store = usePersistStore(useKeyStore, (state) => state);
 
-  const [state, setState] = useState<State>("start");
+  const [state, setState] = React.useState<State>("start");
   const { timeLeft, startCountdown, resetCountdown } = useCountdown(
-    store?.duration ?? 30,
+    store?.duration ?? 15,
   );
   const { words, updateWords } = useWords(store?.wordCount ?? 10);
   const { cursor, typed, clearTyped, totalTyped, resetTotalTyped } = useTypings(
     state !== "finish",
   );
-  const [errors, setErrors] = useState(0);
+  const [errors, setErrors] = React.useState(0);
 
   const isStarting = state === "start" && cursor > 0;
   const areWordsFinished = cursor === words.length;
 
-  const restart = useCallback(() => {
+  const restart = React.useCallback(() => {
     debug("restarting...");
     resetCountdown();
     resetTotalTyped();
@@ -34,7 +34,7 @@ const useEngine = () => {
     clearTyped();
   }, [clearTyped, updateWords, resetCountdown, resetTotalTyped]);
 
-  const sumErrors = useCallback(() => {
+  const sumErrors = React.useCallback(() => {
     debug(`cursor: ${cursor} - words.length: ${words.length}`);
     const wordsReached = words.substring(0, Math.min(cursor, words.length));
     setErrors((prevErrors) => prevErrors + countErrors(typed, wordsReached));
@@ -48,14 +48,14 @@ const useEngine = () => {
 
   const wordCount = words.split(" ").length;
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (isStarting) {
       setState("run");
       startCountdown();
     }
   }, [isStarting, startCountdown]);
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (!timeLeft && state === "run") {
       debug("time is up...");
       setState("finish");
@@ -63,7 +63,7 @@ const useEngine = () => {
     }
   }, [timeLeft, state, sumErrors]);
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (areWordsFinished) {
       debug("words are finished...");
       sumErrors();
@@ -72,11 +72,11 @@ const useEngine = () => {
     }
   }, [clearTyped, areWordsFinished, updateWords, sumErrors]);
 
-  useEffect(() => {
+  React.useEffect(() => {
     updateWords();
   }, [store?.wordCount, updateWords]);
 
-  useEffect(() => {
+  React.useEffect(() => {
     resetCountdown();
   }, [store?.duration, resetCountdown]);
 

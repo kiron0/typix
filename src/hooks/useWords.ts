@@ -1,5 +1,5 @@
 import { faker } from "@faker-js/faker";
-import { useCallback, useState } from "react";
+import * as React from "react";
 
 const generateWords = (count: number) => {
   return faker.word
@@ -9,9 +9,9 @@ const generateWords = (count: number) => {
 };
 
 const useWords = (count: number) => {
-  const [words, setWords] = useState<string>(generateWords(count));
+  const [words, setWords] = React.useState<string>(generateWords(count));
 
-  const updateWords = useCallback(() => {
+  const updateWords = React.useCallback(() => {
     setWords(generateWords(count));
   }, [count]);
 

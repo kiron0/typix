@@ -25,6 +25,10 @@ const settings = [
     label: "Duration",
     options: [
       {
+        label: "15 seconds",
+        value: 15,
+      },
+      {
         label: "30 seconds",
         value: 30,
       },
@@ -81,12 +85,7 @@ const settings = [
   },
 ];
 
-interface SettingsProps {
-  timeLeft: number;
-  wordCount: number;
-}
-
-export default function Settings({ timeLeft, wordCount }: SettingsProps) {
+export default function Settings() {
   const [open, setOpen] = useState(false);
 
   const store = usePersistStore(useKeyStore, (state) => state);
@@ -124,8 +123,8 @@ export default function Settings({ timeLeft, wordCount }: SettingsProps) {
               <Select
                 defaultValue={
                   setting.label === "Duration"
-                    ? timeLeft.toString()
-                    : wordCount.toString()
+                    ? store?.duration.toString()
+                    : store?.wordCount.toString()
                 }
                 onValueChange={(value) =>
                   handleSelectChange(
