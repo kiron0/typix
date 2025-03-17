@@ -1,19 +1,21 @@
 import { countErrors, debug } from "@/lib/utils";
+import useKeyStore from "@/store";
 import { useCallback, useEffect, useState } from "react";
+import usePersistStore from "./use-persist-store";
 import useCountdown from "./useCountdown";
 import useTypings from "./useTypings";
 import useWords from "./useWords";
 
 export type State = "start" | "run" | "finish";
 
-const NUMBER_OF_WORDS = 20;
-const COUNTDOWN_DURATION = 30;
-
 const useEngine = () => {
+  const store = usePersistStore(useKeyStore, (state) => state);
+
   const [state, setState] = useState<State>("start");
-  const { timeLeft, startCountdown, resetCountdown } =
-    useCountdown(COUNTDOWN_DURATION);
-  const { words, updateWords } = useWords(NUMBER_OF_WORDS);
+  const { timeLeft, startCountdown, resetCountdown } = useCountdown(
+    store?.duration ?? 30,
+  );
+  const { words, updateWords } = useWords(store?.wordCount ?? 10);
   const { cursor, typed, clearTyped, totalTyped, resetTotalTyped } = useTypings(
     state !== "finish",
   );
@@ -42,7 +44,9 @@ const useEngine = () => {
     return totalTyped / 5 / timeInMinutes;
   };
 
-  const wpm = calculateWPM(totalTyped, COUNTDOWN_DURATION / 60);
+  const wordPerMinute = calculateWPM(totalTyped, (store?.duration ?? 30) / 60);
+
+  const wordCount = words.split(" ").length;
 
   useEffect(() => {
     if (isStarting) {
@@ -68,7 +72,25 @@ const useEngine = () => {
     }
   }, [clearTyped, areWordsFinished, updateWords, sumErrors]);
 
-  return { state, words, typed, errors, restart, timeLeft, totalTyped, wpm };
+  useEffect(() => {
+    updateWords();
+  }, [store?.wordCount, updateWords]);
+
+  useEffect(() => {
+    resetCountdown();
+  }, [store?.duration, resetCountdown]);
+
+  return {
+    state,
+    words,
+    typed,
+    errors,
+    restart,
+    timeLeft,
+    totalTyped,
+    wpm: wordPerMinute,
+    wordCount,
+  };
 };
 
 export default useEngine;
