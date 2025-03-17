@@ -114,7 +114,7 @@ export default function Settings({ timeLeft, wordCount }: SettingsProps) {
             <div key={i} className="space-y-2">
               <Label>{setting.label}</Label>
               <Select
-                value={
+                defaultValue={
                   setting.label === "Duration"
                     ? timeLeft.toString()
                     : wordCount.toString()
