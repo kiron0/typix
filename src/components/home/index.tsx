@@ -84,10 +84,10 @@ export default function Home() {
         total={totalTyped}
         wpm={wpm}
       />
-      <div className="fixed right-0 top-0 p-2">
+      <div className="fixed top-0 right-0 p-2">
         <ThemeToggle />
       </div>
-      <div className="fixed bottom-0 left-0 right-0 space-y-1 p-4 text-center">
+      <div className="fixed right-0 bottom-0 left-0 space-y-1 p-4 text-center">
         <p className="text-center text-[10px] font-semibold md:text-xs">
           Developed by{" "}
           <a
