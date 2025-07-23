@@ -1,6 +1,6 @@
-# KeyString
+# Typix
 
-KeyString is a modern web application starter template built with **Next.js 15** and **React.js 19**. It features an elegant dark mode interface using **ShadCN UI**, with a sleek toploader and automatic code formatting via **Prettier**. This repository is perfect for building cutting-edge applications with a streamlined developer experience.
+Typix is a modern web application starter template built with **Next.js 15** and **React.js 19**. It features an elegant dark mode interface using **ShadCN UI**, with a sleek toploader and automatic code formatting via **Prettier**. This repository is perfect for building cutting-edge applications with a streamlined developer experience.
 
 ## Features
 - **Next.js 15**: The latest features of Next.js for optimized performance and server-side rendering.
@@ -15,11 +15,11 @@ Follow these steps to set up the project locally:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/kiron0/key-string.git
+   git clone https://github.com/kiron0/typix.git
    ```
 2. Navigate to the project directory
    ```bash
-   cd key-string
+   cd typix
    ```
 3. Install dependencies
    ```bash
