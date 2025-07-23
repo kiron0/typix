@@ -1,47 +1,47 @@
-import { isKeyboardCodeAllowed } from "@/lib/utils";
-import * as React from "react";
+import * as React from "react"
+import { isKeyboardCodeAllowed } from "@/utils"
 
-const useTypings = (enabled: boolean) => {
-  const [cursor, setCursor] = React.useState(0);
-  const [typed, setTyped] = React.useState<string>("");
-  const totalTyped = React.useRef(0);
+export function useTypings(enabled: boolean) {
+  const [cursor, setCursor] = React.useState(0)
+  const [typed, setTyped] = React.useState<string>("")
+  const totalTyped = React.useRef(0)
 
   const keydownHandler = React.useCallback(
     ({ key, code }: KeyboardEvent) => {
       if (!enabled || !isKeyboardCodeAllowed(code)) {
-        return;
+        return
       }
 
       switch (key) {
         case "Backspace":
-          setTyped((prev) => prev.slice(0, -1));
-          setCursor((cursor) => cursor - 1);
-          totalTyped.current -= 1;
-          break;
+          setTyped((prev) => prev.slice(0, -1))
+          setCursor((cursor) => cursor - 1)
+          totalTyped.current -= 1
+          break
         default:
-          setTyped((prev) => prev.concat(key));
-          setCursor((cursor) => cursor + 1);
-          totalTyped.current += 1;
+          setTyped((prev) => prev.concat(key))
+          setCursor((cursor) => cursor + 1)
+          totalTyped.current += 1
       }
     },
-    [enabled],
-  );
+    [enabled]
+  )
 
   const clearTyped = React.useCallback(() => {
-    setTyped("");
-    setCursor(0);
-  }, []);
+    setTyped("")
+    setCursor(0)
+  }, [])
 
   const resetTotalTyped = React.useCallback(() => {
-    totalTyped.current = 0;
-  }, []);
+    totalTyped.current = 0
+  }, [])
 
   React.useEffect(() => {
-    window.addEventListener("keydown", keydownHandler);
+    window.addEventListener("keydown", keydownHandler)
     return () => {
-      window.removeEventListener("keydown", keydownHandler);
-    };
-  }, [keydownHandler]);
+      window.removeEventListener("keydown", keydownHandler)
+    }
+  }, [keydownHandler])
 
   return {
     typed,
@@ -49,7 +49,5 @@ const useTypings = (enabled: boolean) => {
     clearTyped,
     resetTotalTyped,
     totalTyped: totalTyped.current > 0 ? totalTyped.current : 0,
-  };
-};
-
-export default useTypings;
+  }
+}

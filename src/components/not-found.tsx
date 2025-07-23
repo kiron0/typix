@@ -1,9 +1,10 @@
-"use client";
+"use client"
 
-import { buttonVariants } from "@/components/ui/button";
-import { ChevronLeft } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
+import Image from "next/image"
+import Link from "next/link"
+import { ChevronLeft } from "lucide-react"
+
+import { buttonVariants } from "@/components/ui/button"
 
 export default function NotFound() {
   return (
@@ -33,5 +34,5 @@ export default function NotFound() {
         </Link>
       </div>
     </div>
-  );
+  )
 }

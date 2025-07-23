@@ -1,4 +1,10 @@
-import { Button } from "@/components/ui/button";
+import * as React from "react"
+import { useKeyStore } from "@/store"
+import { settings } from "@/utils"
+import { SettingsIcon } from "lucide-react"
+
+import { usePersistStore } from "@/hooks/use-persist-store"
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -6,101 +12,32 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
+} from "@/components/ui/dialog"
+import { Label } from "@/components/ui/label"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import usePersistStore from "@/hooks/use-persist-store";
-import useKeyStore from "@/store";
-import { SettingsIcon } from "lucide-react";
-import { useState } from "react";
+} from "@/components/ui/select"
 
-const settings = [
-  {
-    label: "Duration",
-    options: [
-      {
-        label: "15 seconds",
-        value: 15,
-      },
-      {
-        label: "30 seconds",
-        value: 30,
-      },
-      {
-        label: "1 minute",
-        value: 60,
-      },
-      {
-        label: "2 minutes",
-        value: 120,
-      },
-      {
-        label: "3 minutes",
-        value: 180,
-      },
-      {
-        label: "5 minutes",
-        value: 300,
-      },
-      {
-        label: "10 minutes",
-        value: 600,
-      },
-    ],
-  },
-  {
-    label: "Word Count",
-    options: [
-      {
-        label: "10 words",
-        value: 10,
-      },
-      {
-        label: "20 words",
-        value: 20,
-      },
-      {
-        label: "30 words",
-        value: 30,
-      },
-      {
-        label: "40 words",
-        value: 40,
-      },
-      {
-        label: "50 words",
-        value: 50,
-      },
-      {
-        label: "100 words",
-        value: 100,
-      },
-    ],
-  },
-];
+export function Settings() {
+  const [open, setOpen] = React.useState(false)
 
-export default function Settings() {
-  const [open, setOpen] = useState(false);
-
-  const store = usePersistStore(useKeyStore, (state) => state);
+  const store = usePersistStore(useKeyStore, (state) => state)
 
   const handleSelectChange = (
     type: "duration" | "wordCount",
-    value: string,
+    value: string
   ) => {
     if (type === "duration") {
-      store?.setDuration(parseInt(value));
+      store?.setDuration(parseInt(value))
     } else {
-      store?.setWordCount(parseInt(value));
+      store?.setWordCount(parseInt(value))
     }
-    setOpen(false);
-  };
+    setOpen(false)
+  }
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -131,7 +68,7 @@ export default function Settings() {
                     setting.label.split(" ").join("").toLowerCase() as
                       | "duration"
                       | "wordCount",
-                    value,
+                    value
                   )
                 }
               >
@@ -153,5 +90,5 @@ export default function Settings() {
         </div>
       </DialogContent>
     </Dialog>
-  );
+  )
 }

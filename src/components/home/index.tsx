@@ -1,49 +1,52 @@
-"use client";
+"use client"
 
-import CountDownTimer from "@/components/home/count-down-timer";
-import GeneratedWords from "@/components/home/generated-words";
-import RestartButton from "@/components/home/restart-button";
-import Results from "@/components/home/results";
-import UserTypings from "@/components/home/user-typings";
-import Loading from "@/components/loading";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { useIsMobile } from "@/hooks/use-mobile";
-import useEngine from "@/hooks/useEngine";
-import { calculateAccuracyPercentage, cn } from "@/lib/utils";
-import { useEffect, useState } from "react";
-import Footer from "./footer";
-import Mobile from "./mobile";
-import Settings from "./settings";
+import * as React from "react"
+import { calculateAccuracyPercentage } from "@/utils"
 
-export default function Home() {
-  const isMobile = useIsMobile();
+import { cn } from "@/lib/utils"
+import { useIsMobile } from "@/hooks/use-mobile"
+import { useEngine } from "@/hooks/useEngine"
+import { CountDownTimer } from "@/components/home/count-down-timer"
+import { GeneratedWords } from "@/components/home/generated-words"
+import { RestartButton } from "@/components/home/restart-button"
+import { Results } from "@/components/home/results"
+import { UserTypings } from "@/components/home/user-typings"
+import { Loading } from "@/components/loading"
+import { ThemeToggle } from "@/components/theme-toggle"
+
+import { Footer } from "./footer"
+import { Mobile } from "./mobile"
+import { Settings } from "./settings"
+
+export function Home() {
+  const isMobile = useIsMobile()
 
   const { words, typed, timeLeft, errors, state, restart, totalTyped, wpm } =
-    useEngine();
+    useEngine()
 
-  const [open, setOpen] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
+  const [open, setOpen] = React.useState(false)
+  const [isMounted, setIsMounted] = React.useState(false)
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (state === "finish") {
-      setOpen(true);
+      setOpen(true)
     }
-  }, [state]);
+  }, [state])
 
   const handleOpenChange = () => {
-    setOpen((prev) => !prev);
-  };
+    setOpen((prev) => !prev)
+  }
 
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  React.useEffect(() => {
+    setIsMounted(true)
+  }, [])
 
   if (!isMounted) {
-    return <Loading />;
+    return <Loading />
   }
 
   if (isMobile) {
-    return <Mobile />;
+    return <Mobile />
   }
 
   return (
@@ -59,7 +62,7 @@ export default function Home() {
       <RestartButton
         className={cn(
           "flex w-full max-w-2xl justify-end px-4 md:px-0",
-          state === "finish" ? "mb-5" : "mt-8",
+          state === "finish" ? "mb-5" : "mt-8"
         )}
         onRestart={restart}
       />
@@ -77,5 +80,5 @@ export default function Home() {
       </div>
       <Footer />
     </div>
-  );
+  )
 }

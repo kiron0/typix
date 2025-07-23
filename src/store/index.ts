@@ -1,17 +1,18 @@
-import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { Config } from "@/config"
+import { create } from "zustand"
+import { createJSONStorage, persist } from "zustand/middleware"
 
 interface States {
-  duration: number;
-  wordCount: number;
+  duration: number
+  wordCount: number
 }
 
 interface Actions {
-  setDuration: (duration: number) => void;
-  setWordCount: (wordCount: number) => void;
+  setDuration: (duration: number) => void
+  setWordCount: (wordCount: number) => void
 }
 
-const useKeyStore = create(
+export const useKeyStore = create(
   persist<States & Actions>(
     (set) => ({
       duration: 30,
@@ -20,10 +21,8 @@ const useKeyStore = create(
       setWordCount: (wordCount) => set(() => ({ wordCount })),
     }),
     {
-      name: "key-string",
+      name: Config.title.toLowerCase(),
       storage: createJSONStorage(() => window.localStorage),
-    },
-  ),
-);
-
-export default useKeyStore;
+    }
+  )
+)

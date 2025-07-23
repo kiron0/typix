@@ -1,13 +1,14 @@
-import { cn } from "@/lib/utils";
-import Caret from "./caret";
+import { cn } from "@/lib/utils"
+
+import { Caret } from "./caret"
 
 interface UserTypingsProps {
-  userInput: string;
-  words: string;
+  userInput: string
+  words: string
 }
 
-export default function UserTypings({ userInput, words }: UserTypingsProps) {
-  const typedCharacters = userInput.split("");
+export function UserTypings({ userInput, words }: UserTypingsProps) {
+  const typedCharacters = userInput.split("")
 
   return (
     <div className="absolute inset-0 px-4 md:px-0">
@@ -20,17 +21,17 @@ export default function UserTypings({ userInput, words }: UserTypingsProps) {
       ))}
       <Caret />
     </div>
-  );
+  )
 }
 
 interface CharacterProps {
-  actual: string;
-  expected: string;
+  actual: string
+  expected: string
 }
 
 const Character = ({ actual, expected }: CharacterProps) => {
-  const isCorrect = actual === expected;
-  const isWhiteSpace = expected === " ";
+  const isCorrect = actual === expected
+  const isWhiteSpace = expected === " "
 
   return (
     <span
@@ -42,5 +43,5 @@ const Character = ({ actual, expected }: CharacterProps) => {
     >
       {expected}
     </span>
-  );
-};
+  )
+}

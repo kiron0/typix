@@ -1,17 +1,17 @@
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react"
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
 interface LoadingProps {
-  className?: string;
+  className?: string
 }
 
-export default function Loading({ className }: LoadingProps) {
+export function Loading({ className }: LoadingProps) {
   return (
     <div
       className={cn(
         "flex h-screen flex-col items-center justify-center gap-2 text-center",
-        className,
+        className
       )}
     >
       <Loader2 className="animate-spin" />
@@ -20,5 +20,5 @@ export default function Loading({ className }: LoadingProps) {
         <span className="text-xs">Please wait</span>
       </div>
     </div>
-  );
+  )
 }

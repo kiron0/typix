@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
+import { motion } from "framer-motion"
 
-export default function Caret() {
+export function Caret() {
   return (
     <motion.div
       aria-hidden={true}
@@ -10,5 +10,5 @@ export default function Caret() {
       transition={{ repeat: Infinity, duration: 0.8, ease: "easeInOut" }}
       className="inline-block h-7 w-0.5 bg-green-400 dark:bg-yellow-400"
     />
-  );
+  )
 }

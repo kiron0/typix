@@ -1,5 +1,9 @@
-import TypingImg from "@/assets/typing-man.png";
-import { Button } from "@/components/ui/button";
+import Image from "next/image"
+import TypingImg from "@/assets/typing-man.png"
+import { formatPercentage } from "@/utils"
+
+import { State } from "@/hooks/useEngine"
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -7,22 +11,19 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { State } from "@/hooks/useEngine";
-import { formatPercentage } from "@/lib/utils";
-import Image from "next/image";
+} from "@/components/ui/dialog"
 
 interface ResultsProps {
-  state: State;
-  errors: number;
-  accuracyPercentage: number;
-  total: number;
-  wpm: number;
-  open?: boolean;
-  onOpenChange?: () => void;
+  state: State
+  errors: number
+  accuracyPercentage: number
+  total: number
+  wpm: number
+  open?: boolean
+  onOpenChange?: () => void
 }
 
-export default function Results({
+export function Results({
   state,
   errors,
   accuracyPercentage,
@@ -73,5 +74,5 @@ export default function Results({
         </div>
       </DialogContent>
     </Dialog>
-  );
+  )
 }

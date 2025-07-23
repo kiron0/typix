@@ -1,16 +1,16 @@
-"use client";
+"use client"
 
-import { MoonIcon, SunIcon } from "lucide-react";
-import { useTheme } from "next-themes";
+import { MoonIcon, SunIcon } from "lucide-react"
+import { useTheme } from "next-themes"
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button"
 
 interface ThemeToggleProps {
-  className?: string;
+  className?: string
 }
 
 export function ThemeToggle({ className }: ThemeToggleProps) {
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme } = useTheme()
 
   return (
     <div className={className}>
@@ -22,5 +22,5 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
         {theme === "dark" ? <SunIcon /> : <MoonIcon />}
       </Button>
     </div>
-  );
+  )
 }

@@ -1,16 +1,17 @@
-import { Config } from "@/config";
-import { getBaseURL } from "@/lib/base-url";
-import { cn } from "@/lib/utils";
-import Providers from "@/providers";
-import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import type { Metadata } from "next"
+import { JetBrains_Mono } from "next/font/google"
+import { Config } from "@/config"
+import Providers from "@/providers"
+import { getBaseURL } from "@/utils"
 
-const jetBrainsMono = JetBrains_Mono({ subsets: ["latin"] });
+import { cn } from "@/lib/utils"
 
-import "@/styles/globals.css";
+import "@/styles/globals.css"
+
+const jetBrainsMono = JetBrains_Mono({ subsets: ["latin"] })
 
 export async function generateMetadata(): Promise<Metadata> {
-  const BASE_URL = await getBaseURL();
+  const BASE_URL = await getBaseURL()
 
   return {
     metadataBase: new URL(BASE_URL),
@@ -48,13 +49,13 @@ export async function generateMetadata(): Promise<Metadata> {
       ],
     },
     keywords: Config.keywords,
-  };
+  }
 }
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -65,5 +66,5 @@ export default function RootLayout({
         <Providers>{children}</Providers>
       </body>
     </html>
-  );
+  )
 }

@@ -1,20 +1,21 @@
-import { Button } from "@/components/ui/button";
-import { RefreshCw } from "lucide-react";
-import { useRef } from "react";
+import * as React from "react"
+import { RefreshCw } from "lucide-react"
 
-const RestartButton = ({
+import { Button } from "@/components/ui/button"
+
+export function RestartButton({
   onRestart: handleRestart,
   className = "",
 }: {
-  onRestart: () => void;
-  className?: string;
-}) => {
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  onRestart: () => void
+  className?: string
+}) {
+  const buttonRef = React.useRef<HTMLButtonElement>(null)
 
   const handleClick = () => {
-    buttonRef.current?.blur();
-    handleRestart();
-  };
+    buttonRef.current?.blur()
+    handleRestart()
+  }
 
   return (
     <div className={className}>
@@ -29,7 +30,5 @@ const RestartButton = ({
         <RefreshCw className="duration-300 group-hover:rotate-60" />
       </Button>
     </div>
-  );
-};
-
-export default RestartButton;
+  )
+}

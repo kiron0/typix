@@ -1,7 +1,7 @@
-import NotSupportImg from "@/assets/not-supported.webp";
-import Image from "next/image";
+import Image from "next/image"
+import NotSupportImg from "@/assets/not-supported.webp"
 
-export default function Mobile() {
+export function Mobile() {
   return (
     <div className="flex h-[90vh] w-full flex-col items-center justify-center">
       <Image
@@ -17,5 +17,5 @@ export default function Mobile() {
         This app is not supported on mobile devices.
       </h1>
     </div>
-  );
+  )
 }

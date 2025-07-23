@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
+import { motion } from "framer-motion"
 
-export default function GeneratedWords({ words }: { words: string }) {
+export function GeneratedWords({ words }: { words: string }) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -10,5 +10,5 @@ export default function GeneratedWords({ words }: { words: string }) {
     >
       {words}
     </motion.div>
-  );
+  )
 }
