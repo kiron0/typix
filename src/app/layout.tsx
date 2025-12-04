@@ -12,15 +12,31 @@ const jetBrainsMono = JetBrains_Mono({ subsets: ["latin"] })
 
 export async function generateMetadata(): Promise<Metadata> {
   const BASE_URL = await getBaseURL()
+  const metadataBase = new URL(BASE_URL)
+  const title = `${Config.title} - ${Config.slogan}`
 
   return {
-    metadataBase: new URL(BASE_URL),
+    metadataBase,
+    applicationName: Config.title,
     title: {
       template: `%s | ${Config.title} - ${Config.slogan}`,
-      absolute: `${Config.title} - ${Config.slogan}`,
+      absolute: title,
     },
     description: Config.description,
+    keywords: Config.keywords,
+    authors: [{ name: Config.author.name, url: Config.author.portfolio }],
+    creator: Config.author.name,
+    publisher: Config.author.name,
+    category: "Utilities",
+    alternates: {
+      canonical: "/",
+    },
     openGraph: {
+      type: "website",
+      title,
+      description: Config.description,
+      url: metadataBase,
+      siteName: Config.title,
       images: [
         {
           url: new URL("/root.jpg", BASE_URL),
@@ -48,7 +64,24 @@ export async function generateMetadata(): Promise<Metadata> {
         },
       ],
     },
-    keywords: Config.keywords,
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: Config.description,
+      creator: Config.author.name,
+      images: [new URL("/root.jpg", BASE_URL).toString()],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-snippet": -1,
+        "max-image-preview": "large",
+        "max-video-preview": -1,
+      },
+    },
   }
 }
 

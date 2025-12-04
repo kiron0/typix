@@ -46,7 +46,7 @@ export function Settings() {
           <SettingsIcon className="animate-spin" />
         </Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>Settings</DialogTitle>
           <DialogDescription>
