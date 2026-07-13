@@ -1,53 +1,47 @@
 import * as React from "react"
-import { isKeyboardCodeAllowed } from "@/utils"
 
-export function useTypings(enabled: boolean) {
-  const [cursor, setCursor] = React.useState(0)
-  const [typed, setTyped] = React.useState<string>("")
-  const [totalTyped, setTotalTyped] = React.useState(0)
+export function useTypings(enabled: boolean, maxLength: number) {
+  const [typed, setTyped] = React.useState("")
+  const [keystrokes, setKeystrokes] = React.useState(0)
 
-  const keydownHandler = React.useCallback(
-    ({ key, code }: KeyboardEvent) => {
-      if (!enabled || !isKeyboardCodeAllowed(code)) {
+  const handleChange = React.useCallback(
+    (value: string) => {
+      if (!enabled) return
+      const next = value.slice(0, maxLength)
+      setKeystrokes(
+        (count) => count + Math.max(1, Math.abs(next.length - typed.length))
+      )
+      setTyped(next)
+    },
+    [enabled, maxLength, typed.length]
+  )
+
+  const handleKeyDown = React.useCallback(
+    (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+      if (!enabled || event.isDefaultPrevented()) return
+      if (
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        event.nativeEvent.isComposing
+      )
         return
-      }
-
-      switch (key) {
-        case "Backspace":
-          setTyped((prev) => prev.slice(0, -1))
-          setCursor((cursor) => cursor - 1)
-          setTotalTyped((total) => Math.max(0, total - 1))
-          break
-        default:
-          setTyped((prev) => prev.concat(key))
-          setCursor((cursor) => cursor + 1)
-          setTotalTyped((total) => total + 1)
-      }
+      if (event.key === "Enter") event.preventDefault()
     },
     [enabled]
   )
 
   const clearTyped = React.useCallback(() => {
     setTyped("")
-    setCursor(0)
+    setKeystrokes(0)
   }, [])
-
-  const resetTotalTyped = React.useCallback(() => {
-    setTotalTyped(0)
-  }, [])
-
-  React.useEffect(() => {
-    window.addEventListener("keydown", keydownHandler)
-    return () => {
-      window.removeEventListener("keydown", keydownHandler)
-    }
-  }, [keydownHandler])
 
   return {
+    cursor: typed.length,
     typed,
-    cursor,
+    keystrokes,
+    handleChange,
+    handleKeyDown,
     clearTyped,
-    resetTotalTyped,
-    totalTyped,
   }
 }

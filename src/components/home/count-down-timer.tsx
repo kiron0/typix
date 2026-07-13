@@ -1,22 +1,18 @@
-interface CountDownTimerProps {
-  timeLeft: number
-}
+import { cn } from "@/lib/utils"
 
-export function CountDownTimer({ timeLeft }: CountDownTimerProps) {
+export function CountDownTimer({ timeLeft }: { timeLeft: number }) {
   const minutes = Math.floor(timeLeft / 60)
   const seconds = timeLeft % 60
-
-  const minuteLabel = minutes === 1 ? "minute" : "minutes"
-  const secondLabel = seconds === 1 ? "second" : "seconds"
-
-  const displayMinutes = minutes > 0
-  const displaySeconds = seconds > 0 || minutes === 0
-
+  const display = minutes + ":" + seconds.toString().padStart(2, "0")
   return (
-    <h2 className="font-medium text-green-400 dark:text-yellow-400">
-      Time: {displayMinutes && `${minutes} ${minuteLabel}`}
-      {displayMinutes && displaySeconds && " and "}
-      {displaySeconds && `${seconds} ${secondLabel}`}
-    </h2>
+    <div
+      className={cn(
+        "font-mono text-xl font-bold tabular-nums sm:text-2xl",
+        timeLeft <= 10 && "text-amber-600 dark:text-amber-400"
+      )}
+      aria-label={timeLeft + " seconds remaining"}
+    >
+      {display}
+    </div>
   )
 }

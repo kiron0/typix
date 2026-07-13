@@ -118,7 +118,27 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground !overflow-x-hidden;
+    @apply bg-background text-foreground overflow-x-hidden;
+    min-width: 320px;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  * {
+    forced-color-adjust: auto;
   }
 }
 

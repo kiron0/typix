@@ -10,7 +10,7 @@ export function Loading({ className }: LoadingProps) {
   return (
     <div
       className={cn(
-        "flex h-screen flex-col items-center justify-center gap-2 text-center",
+        "flex min-h-dvh flex-col items-center justify-center gap-2 text-center",
         className
       )}
     >

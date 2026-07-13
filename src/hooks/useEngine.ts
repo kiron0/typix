@@ -1,95 +1,160 @@
 import * as React from "react"
 import { useKeyStore } from "@/store"
-import { countErrors, debug } from "@/utils"
+import { calculateAccuracyPercentage, countErrors } from "@/utils"
 
 import { usePersistStore } from "./use-persist-store"
 import { useCountdown } from "./useCountdown"
 import { useTypings } from "./useTypings"
 import { useWords } from "./useWords"
 
-export type State = "start" | "run" | "finish"
+export type State = "ready" | "running" | "paused" | "finished"
 
 export function useEngine() {
-  const store = usePersistStore(useKeyStore, (state) => state)
+  const store = usePersistStore(useKeyStore, (value) => value)
+  const duration = store?.duration ?? 30
+  const wordCount = store?.wordCount ?? 30
+  const mode = store?.mode ?? "words"
+  const customText = store?.customText ?? ""
 
-  const [state, setState] = React.useState<State>("start")
-  const { timeLeft, startCountdown, resetCountdown } = useCountdown(
-    store?.duration ?? 15
+  const [state, setState] = React.useState<State>("ready")
+  const savedResultRef = React.useRef(false)
+  const inputRef = React.useRef<HTMLTextAreaElement>(null)
+  const { words, updateWords } = useWords(wordCount, mode, customText)
+  const { timeLeft, elapsed, startCountdown, pauseCountdown, resetCountdown } =
+    useCountdown(duration)
+  const { cursor, typed, keystrokes, handleChange, handleKeyDown, clearTyped } =
+    useTypings(state !== "finished" && state !== "paused", words.length)
+
+  const errors = React.useMemo(
+    () => countErrors(typed, words.slice(0, typed.length)),
+    [typed, words]
   )
-  const { words, updateWords } = useWords(store?.wordCount ?? 10)
-  const { cursor, typed, clearTyped, totalTyped, resetTotalTyped } = useTypings(
-    state !== "finish"
-  )
-  const [errors, setErrors] = React.useState(0)
+  const accuracy = calculateAccuracyPercentage(errors, typed.length)
+  const minutes = Math.max(elapsed, 1) / 60
+  const rawWpm = typed.length / 5 / minutes
+  const wpm = Math.max(0, (typed.length - errors) / 5 / minutes)
+  const progress = duration > 0 ? ((duration - timeLeft) / duration) * 100 : 0
 
-  const isStarting = state === "start" && cursor > 0
-  const areWordsFinished = cursor === words.length
+  const focusInput = React.useCallback(() => inputRef.current?.focus(), [])
 
-  const restart = React.useCallback(() => {
-    debug("restarting...")
-    resetCountdown()
-    resetTotalTyped()
-    setState("start")
-    setErrors(0)
-    updateWords()
-    clearTyped()
-  }, [clearTyped, updateWords, resetCountdown, resetTotalTyped])
-
-  const sumErrors = React.useCallback(() => {
-    debug(`cursor: ${cursor} - words.length: ${words.length}`)
-    const wordsReached = words.substring(0, Math.min(cursor, words.length))
-    setErrors((prevErrors) => prevErrors + countErrors(typed, wordsReached))
-  }, [typed, words, cursor])
-
-  const calculateWPM = (totalTyped: number, timeInMinutes: number) => {
-    return totalTyped / 5 / timeInMinutes
-  }
-
-  const wordPerMinute = calculateWPM(totalTyped, (store?.duration ?? 30) / 60)
-
-  const wordCount = words.split(" ").length
-
-  React.useEffect(() => {
-    if (isStarting) {
-      setState("run")
-      startCountdown()
-    }
-  }, [isStarting, startCountdown])
-
-  React.useEffect(() => {
-    if (!timeLeft && state === "run") {
-      debug("time is up...")
-      setState("finish")
-      sumErrors()
-    }
-  }, [timeLeft, state, sumErrors])
-
-  React.useEffect(() => {
-    if (areWordsFinished) {
-      debug("words are finished...")
-      sumErrors()
-      updateWords()
+  const restart = React.useCallback(
+    (nextDuration?: number) => {
+      pauseCountdown()
+      resetCountdown(nextDuration)
       clearTyped()
+      updateWords()
+      savedResultRef.current = false
+      setState("ready")
+      requestAnimationFrame(focusInput)
+    },
+    [clearTyped, focusInput, pauseCountdown, resetCountdown, updateWords]
+  )
+
+  const finish = React.useCallback(() => {
+    pauseCountdown()
+    setState("finished")
+  }, [pauseCountdown])
+
+  const togglePause = React.useCallback(() => {
+    if (state === "running") {
+      pauseCountdown()
+      setState("paused")
+    } else if (state === "paused") {
+      startCountdown()
+      setState("running")
+      requestAnimationFrame(focusInput)
     }
-  }, [clearTyped, areWordsFinished, updateWords, sumErrors])
+  }, [focusInput, pauseCountdown, startCountdown, state])
+
+  const onInputChange = React.useCallback(
+    (value: string) => {
+      if (state === "ready" && value.length > 0) {
+        setState("running")
+        startCountdown()
+      }
+      handleChange(value)
+    },
+    [handleChange, startCountdown, state]
+  )
 
   React.useEffect(() => {
-    updateWords()
-  }, [store?.wordCount, updateWords])
+    if (
+      state === "running" &&
+      (timeLeft === 0 || (words.length > 0 && cursor >= words.length))
+    ) {
+      finish()
+    }
+  }, [cursor, finish, state, timeLeft, words.length])
 
   React.useEffect(() => {
-    resetCountdown()
-  }, [store?.duration, resetCountdown])
+    if (
+      state !== "finished" ||
+      savedResultRef.current ||
+      typed.length === 0 ||
+      !store
+    )
+      return
+    savedResultRef.current = true
+    store.addResult({
+      id: crypto.randomUUID(),
+      createdAt: new Date().toISOString(),
+      duration,
+      elapsed,
+      mode,
+      wpm,
+      rawWpm,
+      accuracy,
+      errors,
+      typed: typed.length,
+    })
+  }, [
+    accuracy,
+    duration,
+    elapsed,
+    errors,
+    mode,
+    rawWpm,
+    state,
+    store,
+    typed.length,
+    wpm,
+  ])
+
+  React.useEffect(() => {
+    if (!store?.sound || state !== "running" || timeLeft > 10 || timeLeft <= 0)
+      return
+    const context = new AudioContext()
+    const oscillator = context.createOscillator()
+    const gain = context.createGain()
+    oscillator.connect(gain)
+    gain.connect(context.destination)
+    gain.gain.value = 0.025
+    oscillator.frequency.value = 520
+    oscillator.start()
+    oscillator.stop(context.currentTime + 0.04)
+    return () => void context.close()
+  }, [state, store?.sound, timeLeft])
 
   return {
     state,
     words,
     typed,
     errors,
+    accuracy,
     restart,
+    finish,
+    togglePause,
     timeLeft,
-    totalTyped,
-    wpm: wordPerMinute,
-    wordCount,
+    elapsed,
+    duration,
+    totalTyped: typed.length,
+    keystrokes,
+    wpm,
+    rawWpm,
+    progress,
+    inputRef,
+    focusInput,
+    onInputChange,
+    handleKeyDown,
   }
 }

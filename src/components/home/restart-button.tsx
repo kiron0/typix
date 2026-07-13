@@ -1,34 +1,26 @@
-import * as React from "react"
 import { RefreshCw } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
-export function RestartButton({
-  onRestart: handleRestart,
-  className = "",
-}: {
-  onRestart: () => void
-  className?: string
-}) {
-  const buttonRef = React.useRef<HTMLButtonElement>(null)
-
-  const handleClick = () => {
-    buttonRef.current?.blur()
-    handleRestart()
-  }
-
+export function RestartButton({ onRestart }: { onRestart: () => void }) {
   return (
-    <div className={className}>
-      <Button
-        size="icon"
-        variant="outline"
-        tabIndex={-1}
-        ref={buttonRef}
-        onClick={handleClick}
-        className="group"
-      >
-        <RefreshCw className="duration-300 group-hover:rotate-60" />
-      </Button>
-    </div>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          size="icon"
+          variant="outline"
+          onClick={() => onRestart()}
+          aria-label="Restart test"
+        >
+          <RefreshCw />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent>Restart test</TooltipContent>
+    </Tooltip>
   )
 }
