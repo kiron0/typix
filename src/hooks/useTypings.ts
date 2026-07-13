@@ -4,7 +4,7 @@ import { isKeyboardCodeAllowed } from "@/utils"
 export function useTypings(enabled: boolean) {
   const [cursor, setCursor] = React.useState(0)
   const [typed, setTyped] = React.useState<string>("")
-  const totalTyped = React.useRef(0)
+  const [totalTyped, setTotalTyped] = React.useState(0)
 
   const keydownHandler = React.useCallback(
     ({ key, code }: KeyboardEvent) => {
@@ -16,12 +16,12 @@ export function useTypings(enabled: boolean) {
         case "Backspace":
           setTyped((prev) => prev.slice(0, -1))
           setCursor((cursor) => cursor - 1)
-          totalTyped.current -= 1
+          setTotalTyped((total) => Math.max(0, total - 1))
           break
         default:
           setTyped((prev) => prev.concat(key))
           setCursor((cursor) => cursor + 1)
-          totalTyped.current += 1
+          setTotalTyped((total) => total + 1)
       }
     },
     [enabled]
@@ -33,7 +33,7 @@ export function useTypings(enabled: boolean) {
   }, [])
 
   const resetTotalTyped = React.useCallback(() => {
-    totalTyped.current = 0
+    setTotalTyped(0)
   }, [])
 
   React.useEffect(() => {
@@ -48,6 +48,6 @@ export function useTypings(enabled: boolean) {
     cursor,
     clearTyped,
     resetTotalTyped,
-    totalTyped: totalTyped.current > 0 ? totalTyped.current : 0,
+    totalTyped,
   }
 }

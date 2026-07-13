@@ -4,15 +4,14 @@ export function useCountdown(duration: number) {
   const [timeLeft, setTimeLeft] = React.useState(duration)
   const intervalRef = React.useRef<NodeJS.Timeout | null>(null)
   const hasTimerEnded = timeLeft <= 0
-  const isRunning = intervalRef.current != null
 
   const startCountdown = React.useCallback(() => {
-    if (!hasTimerEnded && !isRunning) {
+    if (!hasTimerEnded && intervalRef.current == null) {
       intervalRef.current = setInterval(() => {
         setTimeLeft((prevTimeLeft) => prevTimeLeft - 1)
       }, 1000)
     }
-  }, [setTimeLeft, hasTimerEnded, isRunning])
+  }, [hasTimerEnded])
 
   const resetCountdown = React.useCallback(() => {
     clearInterval(intervalRef.current!)
