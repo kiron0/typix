@@ -95,7 +95,10 @@ export default function RootLayout({
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </head>
-      <body className={cn("antialiased", jetBrainsMono.className)}>
+      <body
+        className={cn("antialiased", jetBrainsMono.className)}
+        suppressHydrationWarning
+      >
         <Providers>{children}</Providers>
       </body>
     </html>

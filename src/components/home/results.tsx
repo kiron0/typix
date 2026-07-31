@@ -1,12 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {
-  ClipboardIcon,
-  GaugeIcon,
-  RotateCcwIcon,
-  SettingsIcon,
-} from "lucide-react"
+import { GaugeIcon, RotateCcwIcon, SettingsIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -34,20 +29,6 @@ interface ResultsProps {
 }
 
 export function Results(props: ResultsProps) {
-  const [copied, setCopied] = React.useState(false)
-  const summary =
-    "Typix result: " +
-    props.wpm.toFixed(0) +
-    " WPM, " +
-    props.accuracy.toFixed(0) +
-    "% accuracy."
-
-  const copy = async () => {
-    await navigator.clipboard.writeText(summary)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 1500)
-  }
-
   return (
     <Dialog open={props.open} onOpenChange={props.onOpenChange}>
       <DialogTrigger asChild>
@@ -79,9 +60,6 @@ export function Results(props: ResultsProps) {
           {props.elapsed}s.
         </p>
         <DialogFooter className="mt-2 gap-2 sm:flex-wrap">
-          <Button variant="outline" onClick={copy}>
-            <ClipboardIcon /> {copied ? "Copied" : "Copy result"}
-          </Button>
           <Button variant="outline" onClick={props.onChangeSettings}>
             <SettingsIcon /> Settings
           </Button>

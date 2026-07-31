@@ -73,7 +73,10 @@ export function History({ onDialogOpen }: { onDialogOpen?: () => void }) {
                 {history.map((item) => (
                   <tr key={item.id} className="border-t">
                     <td className="p-3">
-                      {new Date(item.createdAt).toLocaleDateString()}
+                      {new Date(item.createdAt).toLocaleString(undefined, {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                      })}
                     </td>
                     <td className="p-3 capitalize">{item.mode}</td>
                     <td className="p-3 font-semibold">{item.wpm.toFixed(0)}</td>
