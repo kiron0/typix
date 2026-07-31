@@ -39,5 +39,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# antigravity
 .vscode
+.agents
+skills-lock.json
+
+# others
 improvements.md
