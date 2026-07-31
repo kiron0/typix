@@ -15,7 +15,7 @@ export default function AboutPage() {
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:px-6 sm:py-20">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12 sm:px-6 sm:py-20">
         <p className="text-muted-foreground text-sm font-medium">About Typix</p>
         <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-4xl">
           Focused typing practice, without noise.

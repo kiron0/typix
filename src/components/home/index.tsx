@@ -81,7 +81,7 @@ export function Home() {
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteHeader />
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 py-7 sm:px-6 sm:py-16">
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-4 py-7 sm:px-6 sm:py-16">
         <div className="mb-6 space-y-1.5 sm:mb-8 sm:space-y-2">
           <p className="text-muted-foreground text-xs font-medium sm:text-sm">
             Focused practice
